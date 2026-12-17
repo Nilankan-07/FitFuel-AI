@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account - FitFuel AI{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <h1>Create Your Account</h1>
+    <p>Start your fitness journey with FitFuel AI.</p>
+
+    <form method="POST" action="/register">
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Minimum 8 characters"
+               minlength="8" required>
+
+        <button type="submit" class="btn-primary">
+            Create Account
+        </button>
+
+    </form>
+
+    <p>Already registered? <a href="/login">Login here</a></p>
+
+</section>
+
+{% endblock %}

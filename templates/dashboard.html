@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FitFuel AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <h1>Hello, {{ user.name }}! 👋</h1>
+    <p>Here is your daily nutrition overview.</p>
+
+    <div class="stats-grid">
+
+        <div class="feature-card">
+            <h3>Calories Consumed</h3>
+            <h2>{{ totals.calories }} kcal</h2>
+            <p>Target: {{ targets.calories }} kcal</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Protein</h3>
+            <h2>{{ totals.protein }} g</h2>
+            <p>Target: {{ targets.protein }} g</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Carbohydrates</h3>
+            <h2>{{ totals.carbs }} g</h2>
+            <p>Target: {{ targets.carbs }} g</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Fat</h3>
+            <h2>{{ totals.fat }} g</h2>
+            <p>Target: {{ targets.fat }} g</p>
+        </div>
+
+    </div>
+
+    <section class="food-search">
+
+        <h2>Search Your Food</h2>
+
+        <input type="text" id="foodSearch"
+               placeholder="Search chicken, rice, egg...">
+
+        <div id="foodResults"></div>
+
+        <h3>Add Food to Your Diary</h3>
+
+        <form id="foodForm">
+
+            <label>Food ID</label>
+            <input type="number" id="foodId" required>
+
+            <label>Quantity (grams)</label>
+            <input type="number" id="grams" min="1" required>
+
+            <label>Meal</label>
+            <select id="meal">
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="snacks">Snacks</option>
+                <option value="dinner">Dinner</option>
+            </select>
+
+            <button type="submit" class="btn-primary">
+                Add Food
+            </button>
+
+        </form>
+
+        <p id="foodMessage"></p>
+
+    </section>
+
+    <section class="food-history">
+
+        <h2>Today's Food History</h2>
+
+        {% for item in logs %}
+            <div class="feature-card">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>Meal: {{ item.meal }}</p>
+                <p>Quantity: {{ item.grams }} g</p>
+
+                <p>
+                    Calories: {{ (item.calories * item.grams / 100)|round(1) }} kcal
+                </p>
+
+            </div>
+        {% else %}
+            <p>No food entries yet. Start logging your meals!</p>
+        {% endfor %}
+
+    </section>
+
+</section>
+
+<script>
+const searchBox = document.getElementById("foodSearch");
+const resultsBox = document.getElementById("foodResults");
+
+searchBox.addEventListener("input", async function() {
+
+    const response = await fetch(
+        "/api/foods?q=" + encodeURIComponent(this.value)
+    );
+
+    const foods = await response.json();
+
+    resultsBox.innerHTML = "";
+
+    foods.forEach(food => {
+
+        const item = document.createElement("button");
+        item.type = "button";
+
+        item.textContent =
+            food.name + " | " + food.calories + " kcal / 100g";
+
+        item.onclick = function() {
+            document.getElementById("foodId").value = food.id;
+        };
+
+        resultsBox.appendChild(item);
+    });
+});
+
+document.getElementById("foodForm").addEventListener(
+    "submit", async function(event) {
+
+        event.preventDefault();
+
+        const response = await fetch("/api/add-food", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                food_id: document.getElementById("foodId").value,
+                grams: document.getElementById("grams").value,
+                meal: document.getElementById("meal").value
+            })
+        });
+
+        const result = await response.json();
+
+        document.getElementById("foodMessage").textContent =
+            result.message || result.error;
+
+        if (response.ok) {
+            window.location.reload();
+        }
+    }
+);
+</script>
+
+{% endblock %}

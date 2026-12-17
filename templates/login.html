@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login - FitFuel AI{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <h1>Welcome Back!</h1>
+    <p>Login to continue your fitness journey.</p>
+
+    <form method="POST" action="/login">
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="btn-primary">
+            Login
+        </button>
+
+    </form>
+
+    <p>New to FitFuel AI?
+        <a href="/register">Create an account</a>
+    </p>
+
+</section>
+
+{% endblock %}

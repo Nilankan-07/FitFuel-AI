@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile - FitFuel AI{% endblock %}
+
+{% block content %}
+
+<section class="profile-container">
+
+    <h1>My Fitness Profile</h1>
+    <p>Update your information and fitness goals.</p>
+
+    <form method="POST" action="/profile">
+
+        <label>Age</label>
+        <input type="number" name="age"
+               value="{{ user.age }}" min="13" max="100" required>
+
+        <label>Height (cm)</label>
+        <input type="number" step="0.1" name="height"
+               value="{{ user.height }}" required>
+
+        <label>Weight (kg)</label>
+        <input type="number" step="0.1" name="weight"
+               value="{{ user.weight }}" required>
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="male" {% if user.gender == 'male' %}selected{% endif %}>Male</option>
+            <option value="female" {% if user.gender == 'female' %}selected{% endif %}>Female</option>
+        </select>
+
+        <label>Activity Level</label>
+        <select name="activity">
+            <option value="low" {% if user.activity == 'low' %}selected{% endif %}>Sedentary</option>
+            <option value="light" {% if user.activity == 'light' %}selected{% endif %}>Light</option>
+            <option value="moderate" {% if user.activity == 'moderate' %}selected{% endif %}>Moderate</option>
+            <option value="high" {% if user.activity == 'high' %}selected{% endif %}>Very Active</option>
+        </select>
+
+        <label>Fitness Goal</label>
+        <select name="goal">
+            <option value="lose" {% if user.goal == 'lose' %}selected{% endif %}>Lose Weight</option>
+            <option value="maintain" {% if user.goal == 'maintain' %}selected{% endif %}>Maintain Weight</option>
+            <option value="gain" {% if user.goal == 'gain' %}selected{% endif %}>Gain Weight</option>
+        </select>
+
+        <button type="submit" class="btn-primary">
+            Save Profile
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
